@@ -1,0 +1,773 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  padding-inline: 32px;
+  margin-inline: auto;
+  max-width: 1300px;
+}
+
+
+.main-header {
+  min-height: 90px;
+  padding-block: 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.brand-name {
+  font-size: 1.125rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #333;
+}
+
+.navigation-drawer {
+  min-height: 100vh;
+  width: 200px;
+  padding: 20px 10px;
+  background-color: #fff;
+
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+
+  box-shadow: 0 0 4px 2px #00000033;
+  transform: translateX(-100%);
+  transition: transform 350ms;
+
+  z-index: 9999;
+}
+
+.navigation-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-button {
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+
+  display: inline-block;
+  background-color: transparent;
+
+  font-weight: bold;
+  font-size: 28px;
+  color: #141e16;
+
+  cursor: pointer;
+}
+
+.nav-list {
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px 20px;
+}
+
+.nav-list li a {
+  padding: 6px 10px;
+
+  display: block;
+  
+  color: #333;
+  text-decoration: none;
+}
+
+.nav-list li a:hover {
+  text-decoration: underline;
+}
+
+.notification-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: #333;
+}
+
+
+/* MAIN */
+.main-content {
+  padding-block: 20px;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.main-content.fade-out {
+  opacity: 0;
+}
+
+/* Write your styles more here */
+
+/* === HOME PAGE STYLE === */
+.home.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.home {
+  text-align: center;
+  padding-block: 50px;
+  background: linear-gradient(to bottom, #f5f9ff, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+.home h1 {
+  color: #1976d2;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.home p {
+  color: #444;
+  font-size: 1.05rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* === CTA BUTTON (Home Page) === */
+.home .cta-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 22px;
+  background-color: #1e88e5;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.home .cta-button:hover {
+  background-color: #1565c0;
+  transform: scale(1.05);
+}
+
+/* === SKIP LINK UNTUK AKSESIBILITAS === */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #1e88e5;
+  color: white;
+  padding: 8px 16px;
+  z-index: 1000;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* === LIST CERITA DI HALAMAN MAP === */
+.story-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.story-item {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.story-item:hover {
+  background: #f0f8ff;
+}
+
+.story-item.active {
+  background: #cce5ff;
+  border-color: #007bff;
+  font-weight: bold;
+}
+
+.story-item img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.story-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.story-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.story-card h3 {
+  font-size: 1.2rem;
+  margin: 1rem;
+  color: #222;
+}
+
+.story-card p {
+  margin: 0 1rem 1rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.story-card {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* === FOOTER & MAIN FLEX LAYOUT === */
+main {
+  flex: 1;
+}
+
+footer {
+  margin-top: auto;
+  padding: 16px;
+  background-color: #f1f1f1;
+  color: #333;
+  text-align: center;
+  border-top: 1px solid #ddd;
+}
+
+/* === HALAMAN PAGE TRANSITION === */
+.page {
+  display: none;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.page.active {
+  display: block;
+}
+
+.main-content {
+  padding: 20px;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.main-content.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ===============================
+        (Login & Register)
+=============================== */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background-color: #f5f9ff;
+  padding: 20px;
+}
+
+/* Kartu putih untuk form login & register */
+.auth-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.auth-card h1, .auth-card h2 {
+  margin-bottom: 20px;
+  color: #1e88e5;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-form .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+.auth-form label {
+  text-align: left;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.auth-form input:focus {
+  border-color: #1e88e5;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+}
+
+/* Tombol utama (Login/Register) */
+.auth-form button {
+  padding: 12px;
+  background-color: #1e90ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.auth-form button:hover {
+  background-color: #187bcd;
+}
+
+/* Link bawah "Belum punya akun" */
+.auth-text {
+  margin-top: 16px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.auth-text a {
+  color: #1e88e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-text a:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+        TAMBAH STORY PAGE
+=============================== */
+.add-story-page {
+  background-color: #f5f9ff;
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* Container utama form tambah story */
+.add-story-container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 700px;
+  width: 100%;
+  animation: fadeIn 0.4s ease;
+}
+
+.add-story-container h2 {
+  color: #1e88e5;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.add-story-container p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Label input dan textarea */
+.add-story-container label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+/* Input & Textarea umum */
+.add-story-container input,
+.add-story-container textarea {
+  width: 100%; 
+  padding: 12px; 
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  min-height: 120px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-story-container textarea {
+  min-height: 150px; 
+  resize: vertical; 
+  line-height: 1.5; 
+}
+
+.add-story-container input:focus,
+.add-story-container textarea:focus {
+  border-color: #1e88e5;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+}
+
+.add-story-container button {
+  background-color: #1e88e5;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-story-container button:hover {
+  background-color: #1565c0;
+  transform: scale(1.03);
+}
+
+.add-story-container button:focus-visible {
+  outline: 3px solid #90caf9;
+  outline-offset: 2px;
+}
+
+/* Kamera section */
+.camera-section {
+  background-color: #f9fbff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #d3eaff;
+}
+
+.camera-section button {
+  background-color: #1e88e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.camera-section button:hover {
+  background-color: #1565c0;
+}
+
+/* Map style */
+#selectMap {
+  margin-block: 10px;
+  border-radius: 10px;
+  border: 2px solid #d3eaff;
+  height: 400px;
+  width: 100%;
+}
+
+/* Koordinat info */
+#coordsInfo {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+/* ===============================
+    TOAST / LOADER / POPUP
+=============================== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  animation: fadeInOut 3s ease forwards;
+  z-index: 9999;
+}
+
+.toast.success { background-color: #4CAF50; }
+.toast.error { background-color: #F44336; }
+.toast.info { background-color: #2196F3; }
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(20px); }
+  10%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(20px); }
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid lightskyblue;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+  margin: 10px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#loading {
+  display: none;
+  width: 50px;
+  height: 50px;
+  border: 5px solid #eee;
+  border-top-color: #1e88e5;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+/* Overlay loading */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  animation: fadeInOverlay 0.3s forwards;
+}
+
+/* Spinner utama */
+.loading-overlay .spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #eee;
+  border-top-color: #1e88e5;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Animasi muncul lembut */
+@keyframes fadeInOverlay {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===============================
+    MAP PAGE & LEAFLET STYLE
+=============================== */
+.map-page {
+  text-align: center;
+  padding-block: 40px;
+  background-color: #f5f9ff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-top: 20px;
+}
+
+.map-page h2 {
+  color: #1e88e5;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.map-section {
+  margin-top: 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 20px;
+}
+
+#map {
+  height: 500px;
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid #d3eaff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#map:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   ✨ AKSESIBILITAS & NAV HEADER
+=============================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1e88e5;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+header {
+  background-color: #1e88e5;
+  color: #fff;
+}
+
+header a {
+  color: #fff;
+  font-weight: 600;
+}
+
+header a:hover,
+header a:focus-visible {
+  color: #ffeb3b;
+}
+
+.nav-list button {
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.nav-list button:hover {
+  background-color: #e04848;
+  transform: scale(1.05);
+}
+
+.nav-list button:active {
+  transform: scale(0.97);
+}
+
+/* =============================== */
+
+
+
+
+/* Desktop view */
+
+
+@media screen and (min-width: 1000px) {
+  .navigation-drawer {
+    min-height: auto;
+    width: auto;
+    padding: 0;
+    background-color: transparent;
+
+    flex-direction: row;
+    justify-content: space-between;
+
+    position: static;
+    box-shadow: none;
+    transform: translateX(0);
+  }
+
+  .nav-list {
+    flex-direction: row;
+  }
+
+  .nav-list li a {
+    display: inline-block;
+  }
+
+  .drawer-button {
+    display: none;
+  }
+}
+
+/* Medium screens (tablet) */
+@media screen and (max-width: 900px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+}
+
+/* Small screens (mobile) */
+@media screen and (max-width: 768px) {
+  .main-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .story-list {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  form.auth-form {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .drawer-button {
+    margin-left: auto
+  }
+}
+
+
