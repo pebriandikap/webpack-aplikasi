@@ -1,0 +1,66 @@
+    {
+    "name": "AppProject",
+    "short_name": "AppProject",
+    "description": "Aplikasi untuk berbagi cerita dengan dukungan PWA, notifikasi, dan mode offline.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#4CAF50",
+    "orientation": "portrait",
+    "lang": "id-ID",
+    "icons": [
+        {
+        "src": "/images/logo.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any maskable"
+        },
+        {
+        "src": "/images/notifikasi.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [
+        {
+        "src": "/images/screenshot-home.jpg",
+        "sizes": "1080x1920",
+        "type": "image/jpeg",
+        "label": "Tampilan Beranda Aplikasi"
+        },
+        {
+        "src": "/images/screenshot-map.jpg",
+        "sizes": "1080x1920",
+        "type": "image/jpeg",
+        "label": "Tampilan Map Story"
+        }
+    ],
+    "shortcuts": [
+        {
+        "name": "Tambah Story",
+        "short_name": "Tambah",
+        "description": "Langsung buat story baru",
+        "url": "/#/add-story",
+        "icons": [
+            {
+            "src": "/images/notifikasi.png",
+            "sizes": "96x96"
+            }
+        ]
+        },
+        {
+        "name": "Lihat Peta",
+        "short_name": "Map",
+        "description": "Lihat lokasi cerita di peta",
+        "url": "/#/map",
+        "icons": [
+            {
+            "src": "/images/logo.png",
+            "sizes": "96x96"
+            }
+        ]
+        }
+    ]
+    }
